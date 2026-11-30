@@ -1,0 +1,9 @@
+node_modules
+out
+# generated during renders / local Linux test (never committed)
+build/chunks
+build/stills-*
+build/cc.js
+build/*.npy
+build/*-qa.json
+public/*-bed*.wav
