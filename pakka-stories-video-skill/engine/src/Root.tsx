@@ -9,6 +9,7 @@ import { Bake3D } from "./cine/Bake3D";
 import { Tea3Story } from "./tea3/Tea3Story";
 import { IdliStory } from "./idli/IdliStory";
 import { PipeTest } from "./pipetest/PipeTest";
+import { UpiStory } from "./upi/UpiStory";
 import { HealthStory } from "./health/HealthStory";
 import { Sam2Story } from "./sam2/Sam2Story";
 import { ShellStory } from "./shell/ShellStory";
@@ -27,6 +28,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="Sam2Story" component={Sam2Story} durationInFrames={37598} fps={30} width={1920} height={1080} />
   <Composition id="HealthStory" component={HealthStory} durationInFrames={19301} fps={30} width={1920} height={1080} />
   <Composition id="PipeTest" component={PipeTest} durationInFrames={1232} fps={30} width={1920} height={1080} />
+  <Composition id="UpiStory" component={UpiStory} durationInFrames={2976} fps={30} width={1920} height={1080} />
   <Composition id="Style1Test" component={Style1Test} durationInFrames={240} fps={30} width={1920} height={1080} />
   <Composition id="MoneyStory" component={MoneyStory} durationInFrames={16488} fps={30} width={1920} height={1080} />
   <Composition id="TeaStory" component={TeaStory} durationInFrames={17606} fps={30} width={1920} height={1080} />

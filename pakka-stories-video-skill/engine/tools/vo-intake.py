@@ -248,7 +248,9 @@ if apply and not errors:
     os.makedirs("build", exist_ok=True)
     dst = f"public/{name}-voice.wav"
     if astreams and astreams[0].get("codec_name", "").startswith("pcm") and meta["format"].get("format_name") == "wav":
-        shutil.copyfile(audio, dst)  # bit-exact
+        # bit-exact copy; skip when the voice already lives at that exact path (re-running intake must be safe)
+        if os.path.abspath(audio) != os.path.abspath(dst):
+            shutil.copyfile(audio, dst)
     else:
         r = run(["ffmpeg", "-v", "error", "-y", "-i", audio, "-c:a", "pcm_s24le", dst])
         if r.returncode:

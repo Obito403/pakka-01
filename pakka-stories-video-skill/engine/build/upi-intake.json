@@ -1,0 +1,38 @@
+{
+ "name": "upi",
+ "audio": "public/upi-voice.wav",
+ "srt": "src/upi/narration.srt",
+ "errors": [],
+ "warnings": [],
+ "info": {
+  "audio": {
+   "duration": 99.171,
+   "format": "wav",
+   "streams": [
+    {
+     "codec_name": "pcm_s16le",
+     "codec_type": "audio",
+     "sample_rate": "24000",
+     "channels": 1
+    }
+   ]
+  },
+  "srt_cues": 41,
+  "audio_after_last_cue": -0.0,
+  "timing_offset_s": 0.06,
+  "cue_starts_near_speech_onset": 0.8,
+  "speech_coverage_by_cues": 0.996
+ },
+ "removed_duplicates": [],
+ "steps": [
+  "/usr/bin/python -X: 41 subs; 2976 frames; 99.2 s",
+  "/usr/bin/python -X: 2976 frames [689, 798, 808, 681]"
+ ],
+ "outputs": [
+  "public/upi-voice.wav",
+  "src/upi/narration.srt",
+  "src/upi/subs.json",
+  "src/upi/mouth.json",
+  "src/upi/visemes.json"
+ ]
+}

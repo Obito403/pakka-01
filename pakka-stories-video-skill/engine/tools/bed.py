@@ -109,6 +109,30 @@ if VIDEO == "idli":
     EXTRA += [(16.96, "hit", -16), (36.0, "riser", -20), (38.2, "hit", -16), (186.0, "impact", -16), (252.6, "hit", -14), (268.75, "shimmer", -16), (330.0, "ding", -16), (445.3, "shimmer", -16), (479.5, "ding", -16)]
     SKIP = set()
 
+if VIDEO == "upi":  # UPI 24 hours: same treatment as the pipeline test (ducked music + stems)
+    import json
+    TOTAL = 99.2
+    SHOTS_FILE, OUT, SEED = None, "public/upi-bed.wav", 37
+    plan = [
+        {"start": 0, "end": 7.5, "mood": "playful", "intensity": 0.32},      # morning ritual
+        {"start": 7.5, "end": 12.9, "mood": "mystery", "intensity": 0.3},    # first failed payment
+        {"start": 12.9, "end": 19.3, "mood": "mystery", "intensity": 0.34},  # not just him
+        {"start": 19.3, "end": 26.0, "mood": "tension", "intensity": 0.3},   # the question: 24 hours
+        {"start": 26.0, "end": 39.1, "mood": "tension", "intensity": 0.34},  # the first two hours
+        {"start": 39.1, "end": 50.2, "mood": "sad", "intensity": 0.3},       # small vendors
+        {"start": 50.2, "end": 66.2, "mood": "tension", "intensity": 0.38},  # the ATM queue
+        {"start": 66.2, "end": 72.2, "mood": "dark", "intensity": 0.3},      # delivery and cabs stop
+        {"start": 72.2, "end": 83.3, "mood": "mystery", "intensity": 0.3},   # convenience became the backbone
+        {"start": 83.3, "end": 93.9, "mood": "hopeful", "intensity": 0.32},  # keep emergency cash
+        {"start": 93.9, "end": TOTAL, "mood": "hopeful", "intensity": 0.42}, # the comment question
+    ]
+    EXTRA = [tuple(x) for x in json.load(open("build/upi-cues.json"))]
+    EXTRA += [(5.9, "ding", -18), (8.4, "buzz", -20), (11.4, "buzz", -20), (21.2, "impact", -18),
+              (26.1, "tick", -20), (59.6, "glitch", -22), (62.4, "heartbeat", -20), (83.4, "ding", -16),
+              (93.9, "riser", -22), (96.8, "shimmer", -18)]
+    SKIP = set()
+    DUCK, STEMS = True, True
+
 if VIDEO == "pipetest":  # pipeline test; the template for new videos: DUCK and STEMS on
     import json
     TOTAL = 41.1

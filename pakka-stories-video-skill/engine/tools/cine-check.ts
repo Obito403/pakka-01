@@ -11,16 +11,17 @@ import { HEALTH_SHOTS } from "../src/health/shots";
 import { SAM2_SHOTS } from "../src/sam2/shots";
 import { SHELL_SHOTS } from "../src/shell/shots";
 import { CINE_TEST } from "../src/cine/test/shots";
+import { UPI_SHOTS } from "../src/upi/shots";
 
-const VIDEOS: Record<string, CineShot[]> = { test: CINE_TEST, tea3: TEA3_SHOTS, idli: IDLI_SHOTS, pipetest: PIPE_SHOTS, health: HEALTH_SHOTS, sam2: SAM2_SHOTS, shell: SHELL_SHOTS }
+const VIDEOS: Record<string, CineShot[]> = { test: CINE_TEST, tea3: TEA3_SHOTS, idli: IDLI_SHOTS, pipetest: PIPE_SHOTS, health: HEALTH_SHOTS, sam2: SAM2_SHOTS, shell: SHELL_SHOTS, upi: UPI_SHOTS }
 // Videos with burned-in brand subtitles: scene units kept clear at the bottom (196 px at 1080p)
-const SUBBAND: Record<string, number> = { pipetest: 82, health: 82, sam2: 60, shell: 60 };
-const PX: Record<string, number> = { tea3: 1.45, idli: 1.45, pipetest: 1.45, health: 1.45, sam2: 1.45, shell: 1.45 };
+const SUBBAND: Record<string, number> = { pipetest: 82, health: 82, sam2: 60, shell: 60, upi: 82 };
+const PX: Record<string, number> = { tea3: 1.45, idli: 1.45, pipetest: 1.45, health: 1.45, sam2: 1.45, shell: 1.45, upi: 1.45 };
 const name = process.argv[2] ?? "test";
 const SHOTS = VIDEOS[name], VP = PX[name] ?? 1;
 
 // Topic-bound assets: each was drawn for one topic (labels, objects) and must not leak into another video.
-const TOPIC: Record<string, string> = { tea3: "tea", idli: "idli", pipetest: "retail", health: "health", sam2: "tea", shell: "tea" };
+const TOPIC: Record<string, string> = { tea3: "tea", idli: "idli", pipetest: "retail", health: "health", sam2: "tea", shell: "tea", upi: "tea" }; // upi opens in a tea stall (narrated); it uses no idli/retail asset
 const OWNER: Record<string, string> = {
   serve: "tea", sip: "tea", kettle: "tea", flask: "tea", carry: "tea", cup: "tea", glass: "tea", vada: "tea", aathu: "tea", pourMacro: "tea", cupStack: "tea",
   teaStreet: "tea", storeRoom: "tea", stallMacro: "tea", stallInside: "tea", snackStall: "tea", boardWall: "tea", deskTop: "tea", flaskStand: "tea", crate: "tea", items: "tea", pots: "tea",
